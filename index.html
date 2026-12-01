@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BULLDOG_RH — Whitelist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E1A2E;--indigo:#2D3A8C;--mustard:#F4B63F;--tomato:#E8573D;--mint:#8FD6B8;--paper:#FFF3D6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--indigo);color:var(--paper);font-family:Fredoka,ui-rounded,system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+main{max-width:520px;margin:0 auto;padding:40px 20px 64px;position:relative}
+.ball{position:absolute;border-radius:50%;z-index:0;pointer-events:none}
+.b1{width:120px;height:120px;top:-20px;right:-30px;background:radial-gradient(circle at 30% 28%,#ff9a82,var(--tomato) 60%,#a8321d);box-shadow:inset -8px -10px 18px rgba(0,0,0,.25),0 18px 24px rgba(0,0,0,.25)}
+.b2{width:70px;height:70px;top:250px;left:-26px;background:radial-gradient(circle at 30% 28%,#d6f5e6,var(--mint) 60%,#4f9c80);box-shadow:inset -6px -8px 14px rgba(0,0,0,.2),0 14px 18px rgba(0,0,0,.25)}
+header,.slab{position:relative;z-index:1}
+h1{margin:0;font-size:clamp(40px,13vw,80px);line-height:1;font-weight:700;letter-spacing:.01em;color:var(--mustard);text-shadow:0 2px 0 #d39a22,0 4px 0 #b9820f,0 6px 0 #9c6c08,0 14px 18px rgba(0,0,0,.4)}
+.tag{margin:18px 0 8px;font-size:22px;font-weight:500;max-width:15em}
+.sub{margin:0 0 20px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 32px;padding:0;list-style:none}
+.chips li{padding:6px 16px;border-radius:999px;background:var(--tomato);color:#fff;font-weight:500;box-shadow:inset 3px 3px 6px rgba(255,255,255,.4),inset -4px -4px 8px rgba(0,0,0,.25)}
+.slab{border-radius:32px;padding:26px 22px;margin-bottom:24px;color:var(--ink);box-shadow:inset 5px 5px 10px rgba(255,255,255,.5),inset -8px -8px 14px rgba(0,0,0,.18),0 18px 28px rgba(0,0,0,.3)}
+.join{background:var(--mustard)}.check{background:var(--mint)}
+h2{margin:0 0 16px;font-size:26px}
+label{display:block;margin:0 0 14px;font-weight:500}
+input{display:block;width:100%;margin-top:6px;padding:13px 16px;border:0;border-radius:18px;background:var(--paper);color:var(--ink);font:inherit;box-shadow:inset 4px 4px 8px rgba(0,0,0,.22),inset -3px -3px 6px rgba(255,255,255,.7)}
+input::placeholder{color:#8a7f6a}
+button{width:100%;margin-top:6px;padding:14px;border:0;border-radius:20px;background:var(--ink);color:var(--paper);font:inherit;font-size:18px;font-weight:700;cursor:pointer;box-shadow:inset 3px 3px 6px rgba(255,255,255,.2),inset -4px -4px 8px rgba(0,0,0,.5),0 8px 0 #0b0916;transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(6px);box-shadow:inset 3px 3px 6px rgba(255,255,255,.2),inset -4px -4px 8px rgba(0,0,0,.5),0 2px 0 #0b0916}
+button:disabled{opacity:.6;cursor:wait}
+input:focus-visible,button:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
+.out{margin-top:20px}.out:empty{display:none}
+.msg{margin:0;padding:14px 16px;border-radius:18px;background:var(--paper);font-weight:500;box-shadow:inset 3px 3px 6px rgba(0,0,0,.15)}
+.msg.err{background:#ffd9d1;color:#7a1c0b}
+.ok{text-align:center;padding:20px 16px;border-radius:24px;background:var(--paper);box-shadow:inset 3px 3px 6px rgba(0,0,0,.15)}
+.ok b{display:block;font-size:22px}
+.ok .num{display:block;font-size:54px;font-weight:700;line-height:1.1;color:var(--tomato);text-shadow:0 3px 0 rgba(0,0,0,.15)}
+.ok small{display:block;word-break:break-all;opacity:.7}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <span class="ball b1" aria-hidden="true"></span><span class="ball b2" aria-hidden="true"></span>
+  <header>
+    <h1>BULLDOG_RH</h1>
+    <p class="tag">A new identity. A new community. A new chapter.</p>
+    <p class="sub">1,000 handmade clay Bulldogs on Robinhood Chain. Half of the supply goes to whitelist applicants.</p>
+    <ul class="chips"><li>1,000 Bulldogs</li><li>Robinhood Chain</li><li>50% WL allocation</li></ul>
+  </header>
+
+  <section class="slab join">
+    <h2>Join the whitelist</h2>
+    <form id="joinForm" novalidate>
+      <label>Wallet address<input id="wallet" placeholder="0x…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label>X username<input id="x" placeholder="@yourname" autocomplete="off" autocapitalize="off"></label>
+      <label>Telegram username (optional)<input id="tg" placeholder="@yourname" autocomplete="off" autocapitalize="off"></label>
+      <button id="joinBtn" type="submit">Join the whitelist</button>
+    </form>
+    <div class="out" id="joinOut" aria-live="polite"></div>
+  </section>
+
+  <section class="slab check">
+    <h2>Check your spot</h2>
+    <form id="checkForm" novalidate>
+      <label>Wallet address<input id="cw" placeholder="0x…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <button id="checkBtn" type="submit">Check my spot</button>
+    </form>
+    <div class="out" id="checkOut" aria-live="polite"></div>
+  </section>
+</main>
+
+<script>
+// Paste your Apps Script Web app URL here (see Code.gs)
+const APPS_SCRIPT_URL = 'PASTE_APPS_SCRIPT_URL_HERE';
+
+const $ = id => document.getElementById(id);
+const isWallet = w => /^0x[a-fA-F0-9]{40}$/.test(w);
+const pad = n => '#' + String(n).padStart(3, '0');
+const msg = (el, text, err) => { el.innerHTML = ''; const p = document.createElement('p'); p.className = 'msg' + (err ? ' err' : ''); p.textContent = text; el.appendChild(p); };
+const card = (el, title, n, wallet) => {
+  el.innerHTML = '';
+  const d = document.createElement('div'); d.className = 'ok';
+  const b = document.createElement('b'); b.textContent = title;
+  const s = document.createElement('span'); s.className = 'num'; s.textContent = pad(n);
+  const w = document.createElement('small'); w.textContent = wallet;
+  d.append(b, s, w); el.appendChild(d);
+};
+const NET = 'Couldn’t reach the server. Check your connection and try again.';
+const notReady = () => APPS_SCRIPT_URL.startsWith('PASTE');
+
+$('joinForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const out = $('joinOut'), btn = $('joinBtn');
+  const wallet = $('wallet').value.trim(), x = $('x').value.trim().replace(/^@/, ''), tg = $('tg').value.trim().replace(/^@/, '');
+  if (!isWallet(wallet)) return msg(out, 'Enter a valid wallet address: 0x followed by 40 characters.', true);
+  if (!x) return msg(out, 'Enter your X username.', true);
+  if (notReady()) return msg(out, 'Set APPS_SCRIPT_URL in index.html first.', true);
+  btn.disabled = true; btn.textContent = 'Joining…';
+  try {
+    const r = await fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ wallet, x, tg }) });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || 'failed');
+    card(out, d.existed ? 'This wallet is already on the list' : 'You’re on the list', d.number, wallet);
+  } catch (err) { msg(out, NET, true); }
+  btn.disabled = false; btn.textContent = 'Join the whitelist';
+});
+
+$('checkForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const out = $('checkOut'), btn = $('checkBtn'), wallet = $('cw').value.trim();
+  if (!isWallet(wallet)) return msg(out, 'Enter a valid wallet address: 0x followed by 40 characters.', true);
+  if (notReady()) return msg(out, 'Set APPS_SCRIPT_URL in index.html first.', true);
+  btn.disabled = true; btn.textContent = 'Checking…';
+  try {
+    const r = await fetch(APPS_SCRIPT_URL + '?wallet=' + encodeURIComponent(wallet));
+    const d = await r.json();
+    if (d.found) card(out, 'Congrats! You’re on the list', d.number, wallet);
+    else msg(out, 'This wallet isn’t on the list yet. Join the whitelist above.', true);
+  } catch (err) { msg(out, NET, true); }
+  btn.disabled = false; btn.textContent = 'Check my spot';
+});
+</script>
+</body>
+</html>
